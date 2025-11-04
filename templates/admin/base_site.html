@@ -1,0 +1,75 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link id="theme-style" rel="stylesheet" href="{% static 'admin/css/custom_light.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeStyle = document.getElementById('theme-style');
+            
+            // 1. CARGA INICIAL: Revisa si hay una preferencia guardada
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            
+            if (savedTheme === 'dark') {
+                themeStyle.href = "{% static 'admin/css/custom_dark.css' %}";
+                themeToggle.innerHTML = '🌞 Tema Claro';
+            } else {
+                themeStyle.href = "{% static 'admin/css/custom_light.css' %}";
+                themeToggle.innerHTML = '🌙 Tema Oscuro';
+            }
+
+            // 2. FUNCIÓN DE ALTERNANCIA
+            themeToggle.addEventListener('click', function() {
+                let currentTheme = localStorage.getItem('theme') || 'light';
+                let newTheme;
+
+                if (currentTheme === 'light') {
+                    newTheme = 'dark';
+                    themeStyle.href = "{% static 'admin/css/custom_dark.css' %}";
+                    themeToggle.innerHTML = '🌞 Tema Claro';
+                } else {
+                    newTheme = 'light';
+                    themeStyle.href = "{% static 'admin/css/custom_light.css' %}";
+                    themeToggle.innerHTML = '🌙 Tema Oscuro';
+                }
+                localStorage.setItem('theme', newTheme);
+            });
+        });
+    </script>
+    <style>
+        /* Estilo básico para el botón interruptor */
+        #theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 0 10px;
+        }
+        #theme-switcher-container {
+            display: inline-flex;
+            align-items: center;
+            height: 30px;
+            margin-right: 15px;
+        }
+    </style>
+{% endblock %}
+
+{% block title %}{{ title }} | Administración GestorVentas{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Administración GestorVentas</a></h1>
+{% endblock %}
+
+{% block userlinks %}
+<div id="theme-switcher-container">
+    <button id="theme-toggle" type="button">🌙 Tema Oscuro</button>
+</div>
+{{ block.super }}
+{% endblock %}

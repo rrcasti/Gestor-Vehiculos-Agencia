@@ -1,0 +1,163 @@
+/* FASE 19: Anulación del tema oscuro para forzar el tema CLARO (Blanco/Negro) */
+
+:root {
+    /* Encabezado Principal */
+    --header-bg: #417690; /* Azul Clásico Django */
+    --header-link-color: #fff;
+
+    /* Fondos y Texto Principal */
+    --body-bg: #f7f7f7; /* Gris muy claro/Blanco */
+    --body-fg: #333; /* Texto principal: Gris oscuro */
+    --content-bg: #fff; /* Fondo del área de contenido/formularios: Blanco */
+    --link-fg: #007bff; /* Color de enlaces: Azul estándar */
+
+    /* Campos de Formulario y Tablas */
+    --form-row-bg: #fff; /* Fondo de filas de formularios: Blanco */
+    --input-bg: #fff; /* Fondo de input: Blanco */
+    --input-border: #ccc; /* Borde de input: Gris */
+    --accent: #5b80b2; /* Color de botones primarios/resaltado */
+
+    /* Navegación lateral */
+    --nav-bg: #417690; 
+    --nav-fg: #f3f3f3;
+    --nav-selected-bg: #336279;
+    --nav-selected-link-fg: #fff;
+}
+
+/* Asegurar que la barra superior no sea oscura por defecto */
+#header {
+    background: var(--header-bg) !important;
+}
+
+/* Asegurar que los inputs no tomen el estilo oscuro */
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], textarea, select, .vTextField {
+    color: var(--body-fg);
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+}
+/* FASE 20: CORRECCIÓN DE PANELES Y FILTROS OSCUROS */
+
+/* 1. Fondo de la barra de navegación lateral izquierda y filtros */
+#changelist-filter,
+#nav-sidebar,
+#content-related {
+    background: #fff !important; /* Fondo Blanco */
+    border-right: 1px solid #ddd; /* Añadir un borde separador sutil */
+}
+
+/* 2. Filtros y texto de la navegación */
+#changelist-filter a,
+#nav-sidebar a {
+    color: #333 !important; /* Texto Oscuro */
+}
+
+/* 3. El fondo principal de la página (fuera de la tabla) */
+#container {
+    background: #fff !important; /* Fondo Blanco */
+}
+
+/* 4. Asegurar que los paneles de filtro estén blancos */
+.module h2 {
+    background: #f1f1f1 !important; /* Un gris muy claro para el título del panel */
+    color: #333 !important; /* Título del filtro en negro */
+}
+
+/* FASE 20: CORRECCIÓN DE COLOR DE TEXTO EN FORMULARIO */
+
+/* 1. Forzar color negro en etiquetas de formulario (p. ej., "Tipo de Gasto") */
+.form-row label, .module h2 {
+    color: #333 !important;
+}
+
+/* 2. Forzar color negro en inputs de texto, selects y textareas */
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], textarea, select, .vTextField {
+    color: #333 !important; /* CRÍTICO: El texto del input debe ser negro */
+    background: #fff !important; /* Fondo blanco para el campo */
+    border: 1px solid #ccc !important;
+}
+
+/* 3. Corregir el texto en la navegación lateral y filtros */
+#changelist-filter a,
+#nav-sidebar a,
+.module a {
+    color: #333 !important; /* Asegura que los enlaces se vean */
+}
+
+/* 4. Corregir el color de los selectores que se ven blancos */
+select {
+    color: #333 !important; 
+}
+/* FASE 20: CORRECCIÓN DE FONDO DE FILAS Y CONTENEDOR PRINCIPAL */
+
+/* 1. Anular el fondo oscuro de las filas de formularios (.form-row) */
+.form-row {
+    background: #fff !important; /* Fondo Blanco para las filas */
+    color: #333 !important; /* Asegurar que el texto sea negro */
+}
+
+/* 2. Anular el fondo oscuro del contenedor general de la tabla (.module) */
+.module, .inline-group {
+    background: #fff !important; /* Fondo Blanco */
+    border: 1px solid #ccc !important;
+}
+
+/* 3. Asegurar que las etiquetas de las cabeceras de las tablas sean legibles (EJ: NOMBRE DEL TRÁMITE) */
+.module h2 {
+    color: #fff !important; /* Texto blanco para la cabecera azul */
+    background: #417690 !important; /* Mantener la cabecera azul de Django */
+}
+
+/* 4. Corregir los inputs y selects para asegurar el color negro */
+input, select, textarea {
+    color: #333 !important;
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+}
+/* FASE 21: CORRECCIÓN DE CONTRASTE EN ENCABEZADOS DE TABLAS INLINE */
+
+/* 1. Encabezados de la tabla (EJ: TIPO DE DOCUMENTO, DESCRIPCIÓN DEL ARCHIVO) */
+.module table thead th {
+    background: #f0f0f0 !important; /* Fondo gris muy claro para el encabezado de la columna */
+    color: #333 !important; /* Texto negro */
+    border-bottom: 1px solid #ccc !important;
+}
+
+/* 2. Encabezados de los bloques INLINE (EJ: DOCUMENTOS LEGALES, GESTIÓN DE TRÁMITES) */
+.module h2, .inline-group h2 {
+    /* Mantenemos el azul de Django para la franja principal, pero aseguramos el contraste */
+    background: #417690 !important; /* Azul estándar */
+    color: #fff !important; /* Texto en blanco para alto contraste en la franja azul */
+    border: none !important;
+}
+
+/* 3. Asegurar que los inputs y selects sean legibles (texto negro sobre blanco) */
+input, select, textarea {
+    color: #333 !important;
+    background: #fff !important;
+}
+/* FASE 21: CORRECCIÓN DE CONTRASTE ENCABEZADOS Y TEXTO GRIS ILEGIBLE */
+
+/* 1. Cabeceras de las Tablas (TIPO DE GASTO, MONTO, etc.) */
+.module table thead th {
+    background: #f0f0f0 !important; /* Fondo gris muy claro para la cabecera de la columna */
+    color: #333 !important; /* CRÍTICO: Texto negro para legibilidad */
+    border-bottom: 1px solid #ccc !important;
+}
+
+/* 2. Cabeceras de los Bloques INLINE (EJ: GASTOS POR VEHÍCULO, GESTIÓN DE TRÁMITES) */
+.module h2, .inline-group h2 {
+    background: #417690 !important; /* Azul estándar (fondo oscuro) */
+    color: #fff !important; /* CRÍTICO: Texto blanco para alto contraste */
+    border: none !important;
+}
+
+/* 3. Asegurar que los inputs y selects sean legibles (texto negro sobre blanco) */
+input, select, textarea {
+    color: #333 !important;
+    background: #fff !important;
+}
+
+/* 4. Texto en los títulos de las franjas (si hay texto gris remanente) */
+.module caption, .results table caption {
+    color: #333 !important;
+}

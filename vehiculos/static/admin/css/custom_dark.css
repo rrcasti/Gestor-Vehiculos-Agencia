@@ -1,0 +1,99 @@
+/* =====================================================================
+   Django Admin - Tema OSCURO
+   Autor: ChatGPT
+   ===================================================================== */
+
+   :root {
+    --header-bg: #1f1f1f;
+    --header-link-color: #ffffff;
+    --body-bg: #121212;
+    --body-fg: #e5e5e5;
+    --content-bg: #1e1e1e;
+    --link-fg: #4f8cff;
+    --input-bg: #2a2a2a;
+    --input-border: #444;
+    --accent: #4f8cff;
+    --nav-bg: #1e1e1e;
+    --nav-fg: #cccccc;
+    --nav-selected-bg: #333333;
+    --nav-selected-link-fg: #fff;
+}
+
+/* Fondo general */
+body,
+html,
+#container {
+    background: var(--body-bg) !important;
+    color: var(--body-fg) !important;
+}
+
+/* Encabezado */
+#header {
+    background: var(--header-bg) !important;
+    color: var(--header-link-color) !important;
+}
+
+/* Navegación lateral */
+#nav-sidebar,
+#content-related,
+#changelist-filter {
+    background: var(--nav-bg) !important;
+    color: var(--nav-fg) !important;
+}
+
+#nav-sidebar a,
+#changelist-filter a {
+    color: var(--nav-fg) !important;
+}
+
+#nav-sidebar li.current > a {
+    background: var(--nav-selected-bg) !important;
+    color: var(--nav-selected-link-fg) !important;
+}
+
+/* Formularios */
+input,
+select,
+textarea,
+.vTextField {
+    background: var(--input-bg) !important;
+    color: var(--body-fg) !important;
+    border: 1px solid var(--input-border) !important;
+}
+
+/* Módulos */
+.module,
+.inline-group {
+    background: var(--content-bg) !important;
+    color: var(--body-fg) !important;
+    border: 1px solid #333 !important;
+}
+
+/* Encabezados */
+.module h2,
+.inline-group h2 {
+    background: #2b2b2b !important;
+    color: #fff !important;
+}
+
+/* Encabezado de tabla */
+.module table thead th {
+    background: #2c2c2c !important;
+    color: #e5e5e5 !important;
+    border-bottom: 1px solid #444 !important;
+}
+
+/* Botones */
+.button,
+.submit-row input[type=submit],
+.deletelink {
+    background-color: var(--accent) !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.button:hover,
+.submit-row input[type=submit]:hover,
+.deletelink:hover {
+    background-color: #3f72e0 !important;
+}

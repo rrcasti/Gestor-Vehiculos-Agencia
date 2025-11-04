@@ -1,0 +1,116 @@
+/* =====================================================================
+   Django Admin - Tema CLARO (forzado)
+   Autor: ChatGPT
+   ===================================================================== */
+
+/* Desactivar modo oscuro automático */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: light !important;
+        --body-bg: #ffffff !important;
+        --body-fg: #333 !important;
+        --primary: #417690 !important;
+    }
+}
+
+/* Variables base */
+:root {
+    --header-bg: #417690;
+    --header-link-color: #fff;
+    --body-bg: #f7f7f7;
+    --body-fg: #333;
+    --content-bg: #fff;
+    --link-fg: #007bff;
+    --input-bg: #fff;
+    --input-border: #ccc;
+    --accent: #5b80b2;
+    --nav-bg: #417690;
+    --nav-fg: #f3f3f3;
+    --nav-selected-bg: #336279;
+    --nav-selected-link-fg: #fff;
+}
+
+/* Corregir fondos globales */
+body,
+html,
+#container {
+    background: var(--body-bg) !important;
+    color: var(--body-fg) !important;
+}
+
+/* Encabezado superior */
+#header {
+    background: var(--header-bg) !important;
+    color: var(--header-link-color) !important;
+}
+
+/* Navegación lateral */
+#nav-sidebar,
+#content-related,
+#changelist-filter {
+    background: #fff !important;
+    border-right: 1px solid #ddd !important;
+}
+
+#nav-sidebar a,
+#changelist-filter a {
+    color: #333 !important;
+}
+
+/* Formularios */
+input,
+select,
+textarea,
+.vTextField {
+    background: var(--input-bg) !important;
+    color: var(--body-fg) !important;
+    border: 1px solid var(--input-border) !important;
+}
+
+/* Filas y módulos */
+.form-row,
+.module,
+.inline-group {
+    background: #fff !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+}
+
+/* Encabezados de módulos */
+.module h2,
+.inline-group h2 {
+    background: #417690 !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+/* Encabezados de tablas */
+.module table thead th {
+    background: #f0f0f0 !important;
+    color: #333 !important;
+    border-bottom: 1px solid #ccc !important;
+}
+
+/* Botones */
+.button,
+.submit-row input[type=submit],
+.deletelink {
+    background-color: #417690 !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.button:hover,
+.submit-row input[type=submit]:hover,
+.deletelink:hover {
+    background-color: #336279 !important;
+}
+
+/* Eliminar franjas oscuras residuales */
+.inline-related,
+.add-row,
+.submit-row {
+    background: #fff !important;
+    color: #333 !important;
+    border-top: 1px solid #ccc !important;
+}
